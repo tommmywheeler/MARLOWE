@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marlowe’s design studio</title>
+<meta name="description" content="Games made by Marlowe. Look round the studio, pick a game and play it in your browser.">
+<meta name="theme-color" content="#130d2c">
+<meta property="og:title" content="Marlowe’s design studio">
+<meta property="og:description" content="Look round the studio, pick a game and play it in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tommmywheeler.github.io/MARLOWE/">
+<meta property="og:image" content="https://tommmywheeler.github.io/MARLOWE/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="stage"></div>
+<header><div><h1>Marlowe’s design studio</h1><p id="sub"></p></div><button id="lights" type="button">Daytime</button></header>
+<nav id="nav" aria-label="Games"></nav>
+<div id="tags" aria-hidden="true"></div><div id="say" aria-hidden="true">Hi! Pick a game</div>
+<aside id="panel" aria-labelledby="pt" tabindex="-1"></aside>
+<div id="wait" role="status"><h2>Marlowe’s design studio</h2><p>Turning the lights on…</p></div>
+<noscript><style>#wait{display:none}</style><p style="padding:24px">The studio needs JavaScript. You can still play <a href="https://tommmywheeler.github.io/ALIEN/">Alien</a>, <a href="https://tommmywheeler.github.io/LEGO/">Rocket Box</a>, <a href="https://tommmywheeler.github.io/Tests/">The Last Expedition</a> and <a href="https://tommmywheeler.github.io/FESTIVAL/">Mud and Glory</a>.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
