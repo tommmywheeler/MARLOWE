@@ -14,22 +14,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<!-- Every file carries a version so a browser never mixes old and new ones. Run `python3 stamp.py` before each push. -->
+<link rel="stylesheet" href="style.css?v=9495bdd2">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js",
+"./js/games.js":"./js/games.js?v=9495bdd2","./js/worlds.js":"./js/worlds.js?v=9495bdd2","./js/pics.js":"./js/pics.js?v=9495bdd2","./js/kit.js":"./js/kit.js?v=9495bdd2","./js/marlowe.js":"./js/marlowe.js?v=9495bdd2","./js/studio.js":"./js/studio.js?v=9495bdd2"}}</script>
 </head>
 <body>
-<a class="skip" href="#games">Skip to the games</a>
-<header>
-  <a class="logo" href="#" aria-label="Marlowe’s design studio, front page"><img src="favicon.svg" alt="" width="36" height="36"><span>Marlowe</span></a>
-  <nav aria-label="Main"><a href="#games">Games</a><a href="#new">What’s new</a></nav>
-  <button id="lights" type="button">Daytime</button>
-</header>
-<main id="main" tabindex="-1">
-  <div id="hero"><div id="stage"><div id="tags" aria-hidden="true"></div><div id="say" aria-hidden="true">Hi! Pick a game</div></div><div id="lead"></div></div>
-  <div id="page"></div>
-</main>
-<footer><p>Made by Marlowe. Your games save in your own browser.</p><a href="#">Back to the top</a></footer>
-<noscript><p style="padding:24px">This page needs JavaScript. You can still play <a href="https://tommmywheeler.github.io/PAPER/">Paper Pilot</a>, <a href="https://tommmywheeler.github.io/PIRATE/">Sunken Sands</a>, <a href="https://tommmywheeler.github.io/ALIEN/">Deserted</a> and <a href="https://tommmywheeler.github.io/FESTIVAL/">Mud and Glory</a>.</p></noscript>
-<script type="module" src="js/app.js"></script>
+<div id="stage"></div>
+<div id="tags" aria-hidden="true"></div><div id="say" aria-hidden="true">Hi! Pick a game</div>
+<header><h1><a href="#">Marlowe’s design studio</a></h1><button id="lights" type="button">Daytime</button></header>
+<section id="card" tabindex="-1" aria-label="The game you picked" aria-live="polite"></section>
+<nav id="bar" aria-label="Games"></nav>
+<div id="wait" role="status"><p>Turning the lights on…</p></div>
+<noscript><style>#wait{display:none}</style><p style="padding:24px">This page needs JavaScript. You can still play <a href="https://tommmywheeler.github.io/PAPER/">Paper Pilot</a>, <a href="https://tommmywheeler.github.io/PIRATE/">Sunken Sands</a>, <a href="https://tommmywheeler.github.io/ALIEN/">Deserted</a> and <a href="https://tommmywheeler.github.io/FESTIVAL/">Mud and Glory</a>.</p></noscript>
+<script type="module" src="js/app.js?v=9495bdd2"></script>
 </body>
 </html>

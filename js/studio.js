@@ -1,4 +1,4 @@
-// The studio in the banner: the room, one station per game, the camera, and the pixel picture it is drawn as.
+// The studio: the room, one station per game, the camera, and the pixel picture it is drawn as.
 import { T, PI, TAU, V, clamp, lerp, damp, M, Std, glow, glows, mesh, box, bx, cyl, cone, sph, tor, grp, dyn, rod, bake, canvas, px, pixels } from './kit.js';
 import { world } from './worlds.js';
 import { marlowe } from './marlowe.js';
@@ -32,7 +32,7 @@ export function studio(host, { games, onPick, reduced }) {
     for (const [x, c] of [[-1.2, '#ff6f61'], [.9, '#4dd4ac']]) { cyl(g, .13, .1, .2, c, x, 1.95, .26, 10); for (let i = 0; i < 5; i++) { const l = bx(g, .05, .34, .05, '#4fbf6b', x + (i - 2) * .05, 2.2, .26); l.rotation.z = (2 - i) * .3; l.rotation.x = (i % 2 - .5) * .6; } }
     const nm = glow('#ff5fb8', 1.1, 1.3); 'PLAY'.split('').forEach((k, i) => pixels(g, ABC[k], nm, .13, (i - 1.5) * .85, 5.42, .12, .07)); bx(g, 3.3, .07, .05, glow('#53e0ff', 1.1, 1.6), 0, 4.75, .12); }
 
-  /* notice board: opens "What's new" */
+  /* notice board */
   const board = grp(S, -h + 2.15, 0, -h); { const b = grp(board); bx(b, 3.2, 2.35, .1, '#f3e2cf', 0, 3.2, .07); const cork = px(64, 46, (c, w, H) => { c.fillStyle = '#c98a4e'; c.fillRect(0, 0, w, H); for (let i = 0; i < 240; i++) { c.fillStyle = i & 1 ? '#b6783f' : '#dba065'; c.fillRect((i * 37) % w, (i * 19) % H, 1, 1); } }); bx(b, 2.95, 2.1, .04, Std({ map: cork }), 0, 3.2, .12).userData.keep = 1;
     for (let i = 0; i < 8; i++) { const g = games[i % games.length], n = grp(b, -1.08 + (i % 4) * .72, 3.68 - floor(i / 4) * .95, .16); n.rotation.z = [-.08, .05, -.03, .09][i % 4]; bx(n, .58, .74, .02, '#fff6dc', 0, 0, 0); bx(n, .58, .2, .025, world(g.id).color, 0, .27, .003); for (let l = 0; l < 3; l++) bx(n, l === 2 ? .26 : .42, .045, .025, '#8d86a8', l === 2 ? -.08 : 0, .06 - l * .13, .003); bx(n, .09, .09, .06, '#ff4d5e', 0, .38, .03); } pixels(b, STAR, glow('#ffd84d', 1.1, 1.4), .11, 0, 5.2, .14, .06); bake(b); }
 
@@ -88,7 +88,6 @@ export function studio(host, { games, onPick, reduced }) {
     const hit = (W, H, D_, y, z) => { const m = new T.Mesh(new T.BoxGeometry(W, H, D_), HM); m.position.set(0, y, z); m.userData = { id: g.id }; s.add(m); pick.push(m); }; hit(3.2, 2.6, 3.2, 1.3, 0); hit(3.3, 3.4, .4, 4, W_ + .2); return o;
   });
   bake(room);
-  { const m = new T.Mesh(new T.BoxGeometry(3.3, 3.4, .4), HM); m.position.set(0, 3.7, .2); m.userData = { id: 'news' }; board.add(m); pick.push(m); }
   const A = marlowe(), HOME = [.15, -.35]; A.pos.set(HOME[0], 0, HOME[1]); A.yaw = A.face = .25; S.add(A.root); { const m = new T.Mesh(new T.CylinderGeometry(.45, .45, 2.1), HM); m.position.y = 1.05; m.userData = { id: 'hi' }; A.root.add(m); pick.push(m); }
 
   /* he walks round the desk, not through it */
@@ -115,14 +114,14 @@ export function studio(host, { games, onPick, reduced }) {
   const pass = (m, t) => { quad.material = m; R.setRenderTarget(t); R.render(qs, qc); };
 
   /* camera: always the same angle, it only slides and zooms */
-  let view = { id: null }, W0 = 1, H0 = 1, PX = 3, rw = 4, rh = 4, night = 1, nightT = 1, stale = 1, live_ = true; const inset = { l: 0, b: 0 }, C = V(0, 3.2, 0), cur = { x: 0, y: 0, h: 24 }, to = { x: 0, y: 0, h: 24 };
+  let view = { id: null }, W0 = 1, H0 = 1, PX = 3, rw = 4, rh = 4, night = 1, nightT = 1, stale = 1; const inset = { l: 0, b: 0 }, C = V(0, 3.2, 0), cur = { x: 0, y: 0, h: 24 }, to = { x: 0, y: 0, h: 24 };
   const size = () => { const r = host.getBoundingClientRect(), dp = min(devicePixelRatio || 1, 3); W0 = max(1, r.width); H0 = max(1, r.height); R.setPixelRatio(1); const cw = Math.round(W0 * dp), ch = Math.round(H0 * dp); R.setSize(cw, ch, false); const pd = max(1, Math.round((W0 < 760 ? 2 : 3) * dp)); PX = pd / dp; rw = 2 * Math.ceil(cw / pd / 2) + 4; rh = 2 * Math.ceil(ch / pd / 2) + 4; for (const t of [cR, nR, oR]) t.setSize(rw, rh); for (const t of [b1, b2]) t.setSize(rw >> 1, rh >> 1); mC.uniforms.r.value.set(rw, rh); mF.uniforms.r.value.set(rw, rh); mF.uniforms.s.value.set(cw, ch); mF.uniforms.p.value = pd; stale = 1; };
-  const place = () => { const fw = W0 - inset.l, fh = H0 - inset.b; let k, p; if (view.st) { const s = view.st.s.position; p = V(s.x, 2.55, s.z).addScaledVector(view.st.L ? V(0, 0, 1) : V(1, 0, 0), .3); k = max(7.1 / fh, 7 / fw); } else if (view.id === 'news') { p = V(-h + 2.6, 2.7, -h + .6); k = max(5.4 / fh, 5.6 / fw); } else { p = C; const wd = (Ln + .6) * Math.SQRT2, ht = (Ln * Math.SQRT2) * .5 + WH * .87 + 1.9; k = fw / fh < 1.05 ? max(ht / fh, wd * .86 / fw) : max(ht / fh, wd / fw); }
+  const place = () => { const fw = W0 - inset.l, fh = H0 - inset.b; let k, p; if (view.st) { const s = view.st.s.position; p = V(s.x, 2.55, s.z).addScaledVector(view.st.L ? V(0, 0, 1) : V(1, 0, 0), .3); k = max(7.1 / fh, 7 / fw); } else { p = C; const wd = (Ln + .6) * Math.SQRT2, ht = (Ln * Math.SQRT2) * .5 + WH * .87 + 1.9; k = fw / fh < 1.05 ? max(ht / fh, wd * .84 / fw) : max(ht / fh, wd / fw); }
     to.h = k * H0; to.x = p.dot(Rt) - inset.l / 2 * k; to.y = p.dot(Up) - inset.b / 2 * k + (view.id ? 0 : H0 * .01 * k); };
   const aim = () => { const tx = cur.h / (H0 / PX), ax = cur.x / tx, ay = cur.y / tx, sx = floor(ax), sy = floor(ay); cam.position.copy(V().addScaledVector(Rt, sx * tx).addScaledVector(Up, sy * tx).addScaledVector(Fw, -42)); cam.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(Rt, Up, Fw.clone().negate())); cam.left = -rw / 2 * tx; cam.right = rw / 2 * tx; cam.top = rh / 2 * tx; cam.bottom = -rh / 2 * tx; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); mF.uniforms.o.value.set(ax - sx, ay - sy); mC.uniforms.o.value.set(((sx % 5200) + 5200) % 5200, ((sy % 5200) + 5200) % 5200); mC.uniforms.x.value = tx; };
   const proj = p => ({ x: W0 / 2 + (p.dot(Rt) - cur.x) / cur.h * H0, y: H0 / 2 - (p.dot(Up) - cur.y) / cur.h * H0 });
 
-  /* pointer: tap to pick. Dragging and scrolling are left to the page */
+  /* pointer: tap to pick.  */
   let hover = null;
   const at = e => { const b = el.getBoundingClientRect(), wx = cur.x + (e.clientX - b.left - W0 / 2) / H0 * cur.h, wy = cur.y - (e.clientY - b.top - H0 / 2) / H0 * cur.h; ray.set(V().addScaledVector(Rt, wx).addScaledVector(Up, wy).addScaledVector(Fw, -42), Fw); const near = o => o.distance - (o.object.userData.id === 'hi' ? 4 : 0); return ray.intersectObjects(pick, false).sort((a, b) => near(a) - near(b))[0]?.object.userData.id; };
   el.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; hover = at(e); el.style.cursor = hover ? 'pointer' : ''; }); el.addEventListener('pointerleave', () => hover = null);
@@ -142,13 +141,13 @@ export function studio(host, { games, onPick, reduced }) {
     const u = mB.uniforms, blur = (src, f, x, y, dst) => { u.t.value = src.texture; u.f.value = f; u.d.value.set(x, y); pass(mB, dst); }; blur(cR, 1, 1.6 / rw, 0, b2); blur(b2, 0, 0, 3.2 / rh, b1); blur(b1, 0, 3.2 / rw, 0, b2); mC.uniforms.g.value = b2.texture; mC.uniforms.N.value = night; mC.uniforms.T.value = floor(t * 3) / 3; pass(mC, oR); pass(mF, null);
   }
   const api = {
-    go(id) { const st = ST.find(o => o.g.id === id); view = { id, st }; if (st) { const p = st.s.position, q = st.L ? [p.x - .6, p.z + 2.35] : [p.x + 2.35, p.z - .6], e = st.L ? [p.x + 2.5, p.z + 2.35] : [p.x + 2.35, p.z + 2.5], w = route(e); A.out = e; A.go([...w, q], st.L ? PI / 4 + .35 : PI / 4 - .35, 'show', id); } else if (id === 'news') A.go(route([-h + 2.95, -h + 2.2]), PI / 4, 'show', ''); else A.go(route(HOME), .25, 'draw', ''); },
-    inset(l, b) { inset.l = l; inset.b = b; }, show(v) { live_ = v; }, settle() { place(); Object.assign(cur, to); }, night(v) { nightT = v ? 1 : 0; }, now(v) { night = nightT = v ? 1 : 0; },
+    go(id) { const st = ST.find(o => o.g.id === id); view = { id, st }; if (st) { const p = st.s.position, q = st.L ? [p.x - .6, p.z + 2.35] : [p.x + 2.35, p.z - .6], e = st.L ? [p.x + 2.5, p.z + 2.35] : [p.x + 2.35, p.z + 2.5], w = route(e); A.out = e; A.go([...w, q], st.L ? PI / 4 + .35 : PI / 4 - .35, 'show', id); } else A.go(route(HOME), .25, 'draw', ''); },
+    inset(l, b) { inset.l = l; inset.b = b; }, settle() { place(); Object.assign(cur, to); }, night(v) { nightT = v ? 1 : 0; }, now(v) { night = nightT = v ? 1 : 0; },
     head() { return { ...proj(A.pos.clone().setY(3.1)), on: !view.id && !A.path.length }; },
-    tags() { return [...ST.map(o => ({ id: o.g.id, ...proj(o.s.localToWorld(V(0, 6.3, -2.4))) })), { id: 'news', ...proj(V(-h + 2.15, 5.95, -h)) }]; },
+    tags() { return ST.map(o => ({ id: o.g.id, ...proj(o.s.localToWorld(V(0, 6.3, -2.4))) })); },
     frame, tick: null, stop() { R.setAnimationLoop(null); }, info: () => R.info.render,
   };
   size(); new ResizeObserver(size).observe(host); place(); Object.assign(cur, to); if (!reduced) cur.h *= 1.25;
-  R.setAnimationLoop(ms => { if (!live_) { T1 = 0; return; } const t = ms / 1000, dt = min(.05, T1 ? t - T1 : .016); T1 = t; frame(t, dt); api.tick?.(); });
+  R.setAnimationLoop(ms => { const t = ms / 1000, dt = min(.05, T1 ? t - T1 : .016); T1 = t; frame(t, dt); api.tick?.(); });
   return api;
 }

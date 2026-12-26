@@ -1,6 +1,6 @@
 # Marlowe's design studio
 
-The website for Marlowe's games. The front page has every game, each game has its own page, and Play goes straight to the game. The banner is a small 3D pixel studio that moves to whichever game you are looking at.
+Marlowe's games, in one full-screen pixel studio. Click a game, the camera flies to it, and the big Play button goes straight to the game.
 
 Site: https://tommmywheeler.github.io/MARLOWE/
 
@@ -13,7 +13,7 @@ Site: https://tommmywheeler.github.io/MARLOWE/
 
 ## Add or change a game
 
-Everything the site says about a game is in `js/games.js`. Copy a block, change the words and set `play` to the game's address. The first game in the list gets the big button on the front page. Until a new game has its own little world and picture it gets a mystery box.
+Everything the site says about a game is in `js/games.js`. Copy a block, change the words and set `play` to the game's address. Until a new game has its own little world and picture it gets a mystery box.
 
 If a game's GitHub Pages site is not switched on, its button says "Coming soon" until it is.
 
@@ -21,7 +21,9 @@ If a game's GitHub Pages site is not switched on, its button says "Coming soon" 
 - `js/pics.js`: the moving pixel covers
 - `js/studio.js`: the room, the camera and the pixel look
 - `js/marlowe.js`: the character
-- `js/app.js`, `style.css`: the pages
+- `js/app.js`, `style.css`: the bar of games, the card and the Play button
+
+Run `python3 stamp.py` before each push. It gives the files a new version so nobody's browser mixes old and new ones.
 
 ## Run it on your computer
 
