@@ -1,11 +1,11 @@
-// The studio itself: the room, one station per game, the camera, and the pixel picture it is drawn as.
+// The studio in the banner: the room, one station per game, the camera, and the pixel picture it is drawn as.
 import { T, PI, TAU, V, clamp, lerp, damp, M, Std, glow, glows, mesh, box, bx, cyl, cone, sph, tor, grp, dyn, rod, bake, canvas, px, pixels } from './kit.js';
 import { world } from './worlds.js';
 import { marlowe } from './marlowe.js';
 import { draw, PW, PH } from './pics.js';
 const { sin, cos, min, max, abs, hypot, atan2, floor } = Math;
 const ABC = { P: '####.|#...#|#...#|####.|#....|#....|#....', L: '#....|#....|#....|#....|#....|#....|#####', A: '.###.|#...#|#...#|#####|#...#|#...#|#...#', Y: '#...#|#...#|.#.#.|..#..|..#..|..#..|..#..' };
-const ROCKET = world('rocket').sign, STAR = '.....#.....|.....#.....|....###....|....###....|###########|.#########.|..#######..|..#######..|.####.####.|.##.....##.|...........';
+const PLANE = world('paper').sign, STAR = '.....#.....|.....#.....|....###....|....###....|###########|.#########.|..#######..|..#######..|.####.####.|.##.....##.|...........';
 const ray = new T.Raycaster(), HM = new T.MeshBasicMaterial({ visible: false });
 
 export function studio(host, { games, onPick, reduced }) {
@@ -48,7 +48,7 @@ export function studio(host, { games, onPick, reduced }) {
   const D = grp(room, 0, 0, 1.2); bx(D, 3.4, .12, 1.25, '#c98955', 0, 1.12, 0); bx(D, 3.44, .05, 1.29, '#8a5236', 0, 1.04, 0); for (const x of [-1.55, 1.55]) for (const z of [-.5, .5]) bx(D, .12, 1.02, .12, '#3a2450', x, .52, z); bx(D, .8, .75, 1, '#5a3350', 1.1, .66, 0); for (let i = 0; i < 3; i++) { bx(D, .7, .2, .05, '#7b4a69', 1.1, .9 - i * .24, .51); bx(D, .2, .04, .06, '#ffcf4a', 1.1, .9 - i * .24, .54); }
   { const m = grp(D, -1.05, 1.18, -.2); m.rotation.y = .75; bx(m, .5, .05, .3, '#23283f', 0, .03, 0); bx(m, .08, .3, .08, '#23283f', 0, .2, -.05); bx(m, 1.25, .8, .08, '#23283f', 0, .72, 0); const code = px(30, 18, (c, w, H) => { c.fillStyle = '#10163a'; c.fillRect(0, 0, w, H); ['#ff7ab8', '#53e0ff', '#ffd84d', '#7dffa8', '#b9a3ff'].forEach((k, i) => { for (let r = 0; r < 2; r++) { const y = 1 + i * 3 + r * 8; if (y < H - 1) { c.fillStyle = k; c.fillRect(1 + (i % 3) * 2, y, 4 + (i * 5) % 8, 1); c.fillStyle = '#7f88c8'; c.fillRect(8 + (i * 5) % 8 + (i % 3) * 2, y, 5 + i, 1); } } }); }); const s = bx(m, 1.13, .68, .01, new T.MeshBasicMaterial({ map: code }), 0, .72, .046); s.userData.keep = 1; s.castShadow = false; bx(D, .75, .05, .26, '#e8e4ff', -.75, 1.2, .3); for (let i = 0; i < 8; i++) bx(D, .06, .03, .16, glow(['#ff5fb8', '#ffcf4a', '#53e0ff', '#7dffa8'][i % 4], .9, 1.8), -1.04 + i * .082, 1.235, .3); }
   { const L = grp(D, 1.35, 1.18, -.25); cyl(L, .2, .22, .06, '#ff5a4e', 0, .03, 0, 14); rod(L, V(0, .05, 0), V(.12, .8, 0), .04, '#ff5a4e'); rod(L, V(.12, .8, 0), V(-.3, 1.3, .1), .04, '#ff5a4e'); cone(L, .3, .36, '#ff5a4e', -.42, 1.3, .14, 14).rotation.z = -.35; sph(L, .12, glow('#ffe9a8', 1.5, 5), -.46, 1.13, .15, 10); }
-  bx(D, .85, .02, .6, '#fff6dc', .2, 1.19, .12).rotation.y = .12; { const p = grp(D, .2, 1.205, .12); p.rotation.set(-PI / 2, 0, .12); pixels(p, ROCKET, M('#53a7ff'), .035, -.15, .02, 0, .01); bx(p, .2, .03, .01, '#ff6f61', .2, .12, 0); bx(p, .26, .03, .01, '#8d86a8', .22, .03, 0); bx(p, .18, .03, .01, '#8d86a8', .18, -.06, 0); }
+  bx(D, .85, .02, .6, '#fff6dc', .2, 1.19, .12).rotation.y = .12; { const p = grp(D, .2, 1.205, .12); p.rotation.set(-PI / 2, 0, .12); pixels(p, PLANE, M('#53a7ff'), .035, -.15, .02, 0, .01); bx(p, .2, .03, .01, '#ff6f61', .2, .12, 0); bx(p, .26, .03, .01, '#8d86a8', .22, .03, 0); bx(p, .18, .03, .01, '#8d86a8', .18, -.06, 0); }
   cyl(D, .11, .1, .24, '#4dd4ac', .78, 1.3, -.42, 10); ['#ff6f61', '#ffd02e', '#53a7ff', '#b38bff'].forEach((c, i) => bx(D, .045, .42, .045, c, .78 + cos(i * 1.6) * .05, 1.5, -.42 + sin(i * 1.6) * .05).rotation.set(sin(i) * .2, 0, cos(i * 2) * .2)); cyl(D, .09, .08, .17, '#ffffff', .78, 1.27, .38, 10); bx(D, .3, .09, .4, '#ffcf4a', 1.4, 1.23, .35); bx(D, .27, .08, .38, '#7d4be0', 1.4, 1.31, .35).rotation.y = .2;
   { const c = grp(room, .95, 0, -1.75); c.rotation.y = -.5; for (let i = 0; i < 5; i++) { const a = i * TAU / 5; bx(c, .08, .07, .46, '#23283f', sin(a) * .22, .1, cos(a) * .22).rotation.y = a; sph(c, .06, '#23283f', sin(a) * .44, .06, cos(a) * .44, 8); } cyl(c, .05, .05, .5, '#8d95b5', 0, .35, 0, 8); box(c, .75, .16, .7, '#23283f', 0, .66, 0, .06); box(c, .7, 1.05, .16, '#23283f', 0, 1.28, -.32, .06); bx(c, .12, .95, .02, '#ff5a4e', 0, 1.28, -.235); box(c, .46, .2, .1, '#ff5a4e', 0, 1.68, -.23, .04); }
 
@@ -77,7 +77,7 @@ export function studio(host, { games, onPick, reduced }) {
   /* one station per game */
   const pick = [], ST = games.map((g, i) => {
     const w = world(g.id), L = i < left, k = L ? left - 1 - i : i - left, al = -h + T0 + k * SP, s = grp(S, L ? -h + 2.55 : al, 0, L ? al : -h + 2.55); s.rotation.y = L ? PI / 2 : 0;
-    const st = grp(s), gm = glow(w.color, .7, 1.5), b = grp(s, 0, .86, 0), W_ = -2.55;
+    const st = grp(s), gm = glow(w.color, .7, 1.5), b = grp(s, 0, .86, 0), W_ = -2.55; b.rotation.y = -s.rotation.y; // worlds always face the same way: their back is -x and -z
     bx(st, 3.3, .12, 3.3, '#1b1440', 0, .06, 0); bx(st, 3.1, .7, 3.1, '#352a68', 0, .42, 0); bx(st, 3.16, .1, 3.16, gm, 0, .62, 0); bx(st, 3.2, .12, 3.2, '#f3e2cf', 0, .76, 0); cyl(st, 1.5, 1.5, .06, '#d9c4e8', 0, .83, 0, 40); for (const x of [-1.35, 1.35]) for (const z of [-1.35, 1.35]) bx(st, .16, .12, .16, gm, x, .86, z); for (const x of [-1, -.5, 0, .5, 1]) { bx(st, .3, .26, .04, '#463a80', x, .36, 1.56); bx(st, .04, .26, .3, '#463a80', 1.56 * (L ? -1 : 1), .36, x); } bx(st, .5, .12, .05, '#ffcf4a', 0, .36, 1.59);
     bx(st, 3.2, 2.06, .16, '#1b1440', 0, 3.62, W_ + .1); bx(st, 3.06, 1.92, .05, '#4a3f8f', 0, 3.62, W_ + .19); for (const x of [-1.95, 1.95]) { if (!k && (x < 0) !== L) continue; bx(st, .34, .9, .3, '#23283f', x, 3.4, W_ + .16); cyl(st, .11, .11, .04, '#8d95b5', x, 3.2, W_ + .32, 10).rotation.x = PI / 2; cyl(st, .07, .07, .04, '#8d95b5', x, 3.6, W_ + .32, 10).rotation.x = PI / 2; } rod(st, V(.9, 2.6, W_ + .08), V(1.1, .3, W_ + .12), .03, '#1b1440');
     pixels(st, w.sign, glow(w.neon || w.color, 1.1, 1.35), .125, 0, 5.5, W_ + .12, .07);
@@ -115,22 +115,18 @@ export function studio(host, { games, onPick, reduced }) {
   const pass = (m, t) => { quad.material = m; R.setRenderTarget(t); R.render(qs, qc); };
 
   /* camera: always the same angle, it only slides and zooms */
-  let view = { id: null }, W0 = 1, H0 = 1, PX = 3, rw = 4, rh = 4, night = 1, nightT = 1, zoomT = 1, stale = 1; const inset = { r: 0, b: 0 }, pan = [0, 0], C = V(0, 3.2, 0), cur = { x: 0, y: 0, h: 24 }, to = { x: 0, y: 0, h: 24 };
+  let view = { id: null }, W0 = 1, H0 = 1, PX = 3, rw = 4, rh = 4, night = 1, nightT = 1, stale = 1, live_ = true; const inset = { l: 0, b: 0 }, C = V(0, 3.2, 0), cur = { x: 0, y: 0, h: 24 }, to = { x: 0, y: 0, h: 24 };
   const size = () => { const r = host.getBoundingClientRect(), dp = min(devicePixelRatio || 1, 3); W0 = max(1, r.width); H0 = max(1, r.height); R.setPixelRatio(1); const cw = Math.round(W0 * dp), ch = Math.round(H0 * dp); R.setSize(cw, ch, false); const pd = max(1, Math.round((W0 < 760 ? 2 : 3) * dp)); PX = pd / dp; rw = 2 * Math.ceil(cw / pd / 2) + 4; rh = 2 * Math.ceil(ch / pd / 2) + 4; for (const t of [cR, nR, oR]) t.setSize(rw, rh); for (const t of [b1, b2]) t.setSize(rw >> 1, rh >> 1); mC.uniforms.r.value.set(rw, rh); mF.uniforms.r.value.set(rw, rh); mF.uniforms.s.value.set(cw, ch); mF.uniforms.p.value = pd; stale = 1; };
-  const place = () => { const fw = W0 - inset.r, fh = H0 - inset.b; let k, p; if (view.st) { const s = view.st.s.position; p = V(s.x, 2.55, s.z).addScaledVector(view.st.L ? V(0, 0, 1) : V(1, 0, 0), .3); k = max(7.1 / fh, 7 / fw); } else if (view.id === 'news') { p = V(-h + 2.6, 2.7, -h + .6); k = max(5.4 / fh, 5.6 / fw); } else { p = C; const wd = (Ln + .6) * Math.SQRT2, ht = (Ln * Math.SQRT2) * .5 + WH * .87 + 1.3; k = fw / fh < 1.05 ? max(ht * 1.02 / fh, wd * .8 / fw) : max(ht / fh, wd / fw); }
-    k *= zoomT; const lx = view.id ? 2.5 : Ln * .5, ly = view.id ? 2 : Ln * .3; pan[0] = clamp(pan[0], -lx, lx); pan[1] = clamp(pan[1], -ly, ly); to.h = k * H0; to.x = p.dot(Rt) + pan[0] + inset.r / 2 * k; to.y = p.dot(Up) + pan[1] - inset.b / 2 * k + (view.id ? 0 : -H0 * .012 * k); };
+  const place = () => { const fw = W0 - inset.l, fh = H0 - inset.b; let k, p; if (view.st) { const s = view.st.s.position; p = V(s.x, 2.55, s.z).addScaledVector(view.st.L ? V(0, 0, 1) : V(1, 0, 0), .3); k = max(7.1 / fh, 7 / fw); } else if (view.id === 'news') { p = V(-h + 2.6, 2.7, -h + .6); k = max(5.4 / fh, 5.6 / fw); } else { p = C; const wd = (Ln + .6) * Math.SQRT2, ht = (Ln * Math.SQRT2) * .5 + WH * .87 + 1.9; k = fw / fh < 1.05 ? max(ht / fh, wd * .86 / fw) : max(ht / fh, wd / fw); }
+    to.h = k * H0; to.x = p.dot(Rt) - inset.l / 2 * k; to.y = p.dot(Up) - inset.b / 2 * k + (view.id ? 0 : H0 * .01 * k); };
   const aim = () => { const tx = cur.h / (H0 / PX), ax = cur.x / tx, ay = cur.y / tx, sx = floor(ax), sy = floor(ay); cam.position.copy(V().addScaledVector(Rt, sx * tx).addScaledVector(Up, sy * tx).addScaledVector(Fw, -42)); cam.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(Rt, Up, Fw.clone().negate())); cam.left = -rw / 2 * tx; cam.right = rw / 2 * tx; cam.top = rh / 2 * tx; cam.bottom = -rh / 2 * tx; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); mF.uniforms.o.value.set(ax - sx, ay - sy); mC.uniforms.o.value.set(((sx % 5200) + 5200) % 5200, ((sy % 5200) + 5200) % 5200); mC.uniforms.x.value = tx; };
   const proj = p => ({ x: W0 / 2 + (p.dot(Rt) - cur.x) / cur.h * H0, y: H0 / 2 - (p.dot(Up) - cur.y) / cur.h * H0 });
 
-  /* pointer: tap to pick, drag to look about, wheel or pinch to zoom */
-  let hover = null, down = null, pinch = 0; const fingers = new Map();
+  /* pointer: tap to pick. Dragging and scrolling are left to the page */
+  let hover = null;
   const at = e => { const b = el.getBoundingClientRect(), wx = cur.x + (e.clientX - b.left - W0 / 2) / H0 * cur.h, wy = cur.y - (e.clientY - b.top - H0 / 2) / H0 * cur.h; ray.set(V().addScaledVector(Rt, wx).addScaledVector(Up, wy).addScaledVector(Fw, -42), Fw); const near = o => o.distance - (o.object.userData.id === 'hi' ? 4 : 0); return ray.intersectObjects(pick, false).sort((a, b) => near(a) - near(b))[0]?.object.userData.id; };
-  const gap = () => { const [a, b] = [...fingers.values()]; return hypot(a[0] - b[0], a[1] - b[1]); };
-  el.addEventListener('pointerdown', e => { fingers.set(e.pointerId, [e.clientX, e.clientY]); try { el.setPointerCapture(e.pointerId); } catch {} if (fingers.size === 2) { pinch = gap(); if (down) down.m = 1; } else down = { x: e.clientX, y: e.clientY, a: pan[0], e: pan[1], m: 0 }; });
-  el.addEventListener('pointermove', e => { if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]); if (fingers.size === 2) { const g = gap(); if (g > 0) zoomT = clamp(zoomT * pinch / g, .4, 1.15); pinch = g; return; } if (down) { const dx = e.clientX - down.x, dy = e.clientY - down.y; if (hypot(dx, dy) > 7) down.m = 1; if (down.m && fingers.size) { pan[0] = down.a - dx / H0 * cur.h; pan[1] = down.e + dy / H0 * cur.h; } } else { hover = at(e); el.style.cursor = hover ? 'pointer' : 'grab'; } });
-  const up = e => { fingers.delete(e.pointerId); if (fingers.size) { const [x, y] = [...fingers.values()][0]; down = { x, y, a: pan[0], e: pan[1], m: 1 }; return; } if (e.type === 'pointerup' && down && !down.m) { const id = at(e); if (id) { if (id === 'hi') { A.wave = 1.7; A.hop = 1; } onPick(id); } } down = null; };
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('pointerleave', () => hover = null);
-  el.addEventListener('wheel', e => { e.preventDefault(); zoomT = clamp(zoomT * Math.exp(e.deltaY * .0009), .4, 1.15); }, { passive: false });
+  el.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; hover = at(e); el.style.cursor = hover ? 'pointer' : ''; }); el.addEventListener('pointerleave', () => hover = null);
+  el.addEventListener('click', e => { const id = at(e); if (!id) return; if (id === 'hi') { A.wave = 1.7; A.hop = 1; } onPick(id); });
 
   let T1 = 0, acc = 1, last = 0;
   function step(t, dt) {
@@ -146,13 +142,13 @@ export function studio(host, { games, onPick, reduced }) {
     const u = mB.uniforms, blur = (src, f, x, y, dst) => { u.t.value = src.texture; u.f.value = f; u.d.value.set(x, y); pass(mB, dst); }; blur(cR, 1, 1.6 / rw, 0, b2); blur(b2, 0, 0, 3.2 / rh, b1); blur(b1, 0, 3.2 / rw, 0, b2); mC.uniforms.g.value = b2.texture; mC.uniforms.N.value = night; mC.uniforms.T.value = floor(t * 3) / 3; pass(mC, oR); pass(mF, null);
   }
   const api = {
-    go(id) { const st = ST.find(o => o.g.id === id); view = { id, st }; pan[0] = pan[1] = 0; zoomT = 1; if (st) { const p = st.s.position, q = st.L ? [p.x - .6, p.z + 2.35] : [p.x + 2.35, p.z - .6], e = st.L ? [p.x + 2.5, p.z + 2.35] : [p.x + 2.35, p.z + 2.5], w = route(e); A.out = e; A.go([...w, q], st.L ? PI / 4 + .35 : PI / 4 - .35, 'show', id); } else if (id === 'news') A.go(route([-h + 2.95, -h + 2.2]), PI / 4, 'show', ''); else A.go(route(HOME), .25, 'draw', ''); },
-    inset(r, b) { inset.r = r; inset.b = b; }, night(v) { nightT = v ? 1 : 0; }, now(v) { night = nightT = v ? 1 : 0; },
+    go(id) { const st = ST.find(o => o.g.id === id); view = { id, st }; if (st) { const p = st.s.position, q = st.L ? [p.x - .6, p.z + 2.35] : [p.x + 2.35, p.z - .6], e = st.L ? [p.x + 2.5, p.z + 2.35] : [p.x + 2.35, p.z + 2.5], w = route(e); A.out = e; A.go([...w, q], st.L ? PI / 4 + .35 : PI / 4 - .35, 'show', id); } else if (id === 'news') A.go(route([-h + 2.95, -h + 2.2]), PI / 4, 'show', ''); else A.go(route(HOME), .25, 'draw', ''); },
+    inset(l, b) { inset.l = l; inset.b = b; }, show(v) { live_ = v; }, settle() { place(); Object.assign(cur, to); }, night(v) { nightT = v ? 1 : 0; }, now(v) { night = nightT = v ? 1 : 0; },
     head() { return { ...proj(A.pos.clone().setY(3.1)), on: !view.id && !A.path.length }; },
     tags() { return [...ST.map(o => ({ id: o.g.id, ...proj(o.s.localToWorld(V(0, 6.3, -2.4))) })), { id: 'news', ...proj(V(-h + 2.15, 5.95, -h)) }]; },
     frame, tick: null, stop() { R.setAnimationLoop(null); }, info: () => R.info.render,
   };
   size(); new ResizeObserver(size).observe(host); place(); Object.assign(cur, to); if (!reduced) cur.h *= 1.25;
-  R.setAnimationLoop(ms => { const t = ms / 1000, dt = min(.05, T1 ? t - T1 : .016); T1 = t; frame(t, dt); api.tick?.(); });
+  R.setAnimationLoop(ms => { if (!live_) { T1 = 0; return; } const t = ms / 1000, dt = min(.05, T1 ? t - T1 : .016); T1 = t; frame(t, dt); api.tick?.(); });
   return api;
 }

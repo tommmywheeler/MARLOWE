@@ -26,12 +26,12 @@ export function marlowe() {
   [[-.25, .2, .23, .06], [-.14, .23, .28, .065], [-.02, .245, .3, .062], [.1, .235, .29, .066], [.21, .205, .25, .06], [-.2, .13, .28, .048], [.06, .17, .31, .045]].forEach(([x, y, z, R], i) => curl(x, y, z, R, .045, [1, 3, 0, 1, 4, 3, 1][i]));
   for (const s of [-1, 1]) [[.33, .09, .12], [.345, -.02, .1], [.35, -.13, .06], [.34, -.24, .04], [.31, -.345, .03], [.36, .03, -.03], [.365, -.1, -.06], [.35, -.22, -.09], [.31, -.34, -.1]].forEach(([x, y, z], i) => curl(s * x, y, z, .052 + .012 * (i % 2), .043, (i + (s > 0 ? 1 : 3)) % 5));
   for (let i = 0; i < 9; i++) { const a = (i / 8 - .5) * 2.2; curl(sin(a) * .31, -.33 - (i % 2) * .05, -.12 - cos(a) * .17, .056, .044); curl(sin(a) * .33, -.2 - (i % 2) * .04, -.13 - cos(a) * .18, .056, .044); }
-  // something to hold for each game: wrench, space helmet, microphone, rucksack
+  // something to hold for each game: paper plane, space helmet, microphone, pirate hat
   const hold = () => dyn(arms[1].e, 0, -.27, .04), P = {};
-  { const a = grp(P.rocket = hold()); a.rotation.x = 1.2; box(a, .07, .4, .05, '#c3ccda', 0, .14, 0, .012); tor(a, .07, .032, '#c3ccda', 0, .4, 0, PI * 1.4, 12).rotation.z = .95; }
-  { const h = P.alien = dyn(head, 0, .33, 0); mesh(new T.SphereGeometry(.62, 24, 18), new T.MeshBasicMaterial({ color: '#9fe4ff', transparent: true, opacity: .07, depthWrite: false }), h).castShadow = false; const g = tor(h, .61, .02, new T.MeshBasicMaterial({ color: '#d8f6ff', transparent: true, opacity: .7, depthWrite: false }), 0, 0, 0, PI * .5, 16); g.rotation.set(0, .75, .5); g.castShadow = false; tor(h, .36, .055, '#f4f6ff', 0, -.5, 0, TAU, 20).rotation.x = PI / 2; }
+  { const a = grp(P.paper = hold(), 0, .06, .08); const q = (v, c) => { const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(v, 3)); b.computeVertexNormals(); mesh(b, new T.MeshLambertMaterial({ color: c, side: T.DoubleSide }), a); }; q([0, 0, .36, -.2, .06, -.2, 0, .03, -.2, 0, 0, .36, 0, .03, -.2, .2, .06, -.2], '#fffaf0'); q([0, 0, .36, 0, .03, -.2, 0, -.12, -.2], '#8fbfe6'); a.rotation.set(1.2, 0, 0); }
+  { const h = P.deserted = dyn(head, 0, .33, 0); mesh(new T.SphereGeometry(.62, 24, 18), new T.MeshBasicMaterial({ color: '#9fe4ff', transparent: true, opacity: .07, depthWrite: false }), h).castShadow = false; const g = tor(h, .61, .02, new T.MeshBasicMaterial({ color: '#d8f6ff', transparent: true, opacity: .7, depthWrite: false }), 0, 0, 0, PI * .5, 16); g.rotation.set(0, .75, .5); g.castShadow = false; tor(h, .36, .055, '#f4f6ff', 0, -.5, 0, TAU, 20).rotation.x = PI / 2; }
   { const a = grp(P.festival = hold()); a.rotation.x = 1.3; cyl(a, .035, .03, .22, '#30364f', 0, .08, 0, 10); sph(a, .075, '#d5dce8', 0, .23, 0, 10); }
-  { const h = P.expedition = dyn(body, 0, .3, -.3); box(h, .42, .5, .22, '#2f8f6b', 0, .02, 0, .08); box(h, .3, .18, .09, '#21694e', 0, -.08, -.13, .03); cyl(h, .085, .085, .5, '#ffcf4a', 0, .33, 0, 12).rotation.z = PI / 2; }
+  { const h = P.pirate = dyn(head, 0, .72, -.02); box(h, .98, .07, .62, '#23283f', 0, 0, 0, .03); box(h, .56, .24, .46, '#23283f', 0, .12, 0, .09); for (const s of [-1, 1]) box(h, .52, .24, .07, '#2f3654', s * .2, .13, .27, .03).rotation.set(-.15, 0, s * -.3); box(h, .99, .025, .63, '#ffd84d', 0, .035, 0, .01); sph(h, .075, '#fff', 0, .16, .33, 12); box(h, .08, .05, .05, '#fff', 0, .09, .33, .01); }
   const pencil = dyn(arms[1].e, 0, -.27, .05); { const a = grp(pencil); a.rotation.x = .9; cyl(a, .026, .026, .3, '#ffd02e', 0, .03, 0, 6); cone(a, .026, .07, '#23283f', 0, -.15, 0, 6).rotation.x = PI; }
   bake(root);
   const A = { root, pos: root.position, yaw: 0, path: [], face: 0, mode: 'draw', prop: '', phase: 0, hop: 0, wave: 2, pal: 0 }, turn = (a, b) => ((a - b + PI) % TAU + TAU) % TAU - PI;
@@ -43,7 +43,7 @@ export function marlowe() {
     legs[0].rotation.x = s * .85; legs[1].rotation.x = -s * .85; root.position.y = sin(A.hop * PI) * .32 + abs(cos(A.phase)) * A.pal * .08; body.position.y = HY + br * .008; body.rotation.set(A.pal * .1, s * .1, 0);
     const L = [-s * .8, .06, .25 + A.pal * .7], R = [s * .8, -.06, .25 + A.pal * .7], wv = () => { L[0] = -2.7; L[1] = -.4 + sin(t * 12) * .35; L[2] = .35; };
     if (!go) {
-      if (A.mode === 'show') { if (A.wave > 0) wv(); if (P[A.prop] && A.prop !== 'alien' && A.prop !== 'expedition') { R[0] = -1 + sin(t * 3) * .15; R[2] = .7; } else { R[0] = -1.35; R[1] = .6; R[2] = .15; } }
+      if (A.mode === 'show') { if (A.wave > 0) wv(); if (P[A.prop] && A.prop !== 'deserted' && A.prop !== 'pirate') { R[0] = -1 + sin(t * 3) * .15; R[2] = .7; } else { R[0] = -1.35; R[1] = .6; R[2] = .15; } }
       else { R[0] = -.95 + sin(t * 7) * .07; R[1] = .2 + sin(t * 4.3) * .2; R[2] = .5; L[0] = -.9; L[1] = -.15; L[2] = .5; if (A.wave > 0) wv(); }
     }
     [L, R].forEach((q, i) => { const a = arms[i], k = 1 - Math.exp(-12 * dt); a.a.rotation.x += (q[0] - a.a.rotation.x) * k; a.a.rotation.z += (q[1] - a.a.rotation.z) * k; a.e.rotation.x += (-q[2] - a.e.rotation.x) * k; });

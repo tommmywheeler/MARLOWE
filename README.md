@@ -1,25 +1,27 @@
 # Marlowe's design studio
 
-A pixel studio you can look round, with a small moving world for every game Marlowe is making. Pick one to read about it, then press Play to go to the game.
+The website for Marlowe's games. The front page has every game, each game has its own page, and Play goes straight to the game. The banner is a small 3D pixel studio that moves to whichever game you are looking at.
 
 Site: https://tommmywheeler.github.io/MARLOWE/
 
 | Game | Repo |
 | --- | --- |
-| Alien | [ALIEN](https://github.com/tommmywheeler/ALIEN) |
-| Rocket Box | [LEGO](https://github.com/tommmywheeler/LEGO) |
+| Paper Pilot | [PAPER](https://github.com/tommmywheeler/PAPER) |
+| Sunken Sands | [PIRATE](https://github.com/tommmywheeler/PIRATE) |
+| Deserted | [ALIEN](https://github.com/tommmywheeler/ALIEN) |
 | Mud and Glory | [FESTIVAL](https://github.com/tommmywheeler/FESTIVAL) |
-| The Last Expedition | [Tests](https://github.com/tommmywheeler/Tests) |
 
 ## Add or change a game
 
-Everything the site says about a game is in `js/games.js`. Copy a block, change the words and set `play` to the game's address. The room makes space for it by itself. Until a new game has its own little world it gets a mystery box.
+Everything the site says about a game is in `js/games.js`. Copy a block, change the words and set `play` to the game's address. The first game in the list gets the big button on the front page. Until a new game has its own little world and picture it gets a mystery box.
+
+If a game's GitHub Pages site is not switched on, its button says "Coming soon" until it is.
 
 - `js/worlds.js`: the 3D world and neon sign for each game
-- `js/pics.js`: the moving pixel pictures
+- `js/pics.js`: the moving pixel covers
 - `js/studio.js`: the room, the camera and the pixel look
 - `js/marlowe.js`: the character
-- `js/app.js`, `style.css`: the bar, the overview panel and the text
+- `js/app.js`, `style.css`: the pages
 
 ## Run it on your computer
 
