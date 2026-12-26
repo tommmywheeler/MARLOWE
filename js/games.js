@@ -13,7 +13,8 @@ export const GAMES = [
     tag: 'Be a pirate captain. Keep your crew fed, or walk the plank.',
     idea: 'Fight with cannons, dig up treasure and grow a fleet. Something enormous is waiting at the edge of the world.',
     controls: 'Keyboard and mouse, touch or Xbox controller',
-    play: 'https://tommmywheeler.github.io/PIRATE/',
+    play: 'pirate/', // a copy of the PIRATE repo, used until that repo's own page is switched on
+    live: 'https://tommmywheeler.github.io/PIRATE/',
   },
   {
     id: 'festival', name: 'Mud and Glory', kind: 'Tycoon',
