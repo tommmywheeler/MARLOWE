@@ -9,11 +9,11 @@ let st = null, cur = null;
 
 /* the bar of games along the bottom, with a moving picture each */
 $('bar').innerHTML = G.map(g => `<a href="#${g.id}" data-id="${g.id}" style="${sty(g.id)}"><canvas width="${PW}" height="${PH}" aria-hidden="true"></canvas><span>${E(g.name)}<small>${E(g.kind)}</small></span></a>`).join('');
-const pics = [...document.querySelectorAll('#bar a')].map(a => [a.dataset.id, a.querySelector('canvas').getContext('2d')]), paint = t => pics.forEach(([id, c]) => draw(id, c, t));
+const pics = [...document.querySelectorAll('#bar a')].map(a => [a.dataset.id, a.querySelector('canvas').getContext('2d')]), paint = t => { pics.forEach(([id, c]) => draw(id, c, t)); const b = $('big'); if (cur && b) draw(cur, b.getContext('2d'), t); };
 paint(2.2); if (!reduced) setInterval(() => document.hidden || paint(performance.now() / 1000), 1000 / 14);
 
 /* the card with the big Play button */
-const card = g => { $('card').innerHTML = `<div class="top"><p>${E(g.kind)}</p><a class="ib" href="#" aria-label="Close, back to all the games">${ico('M6 6l12 12M18 6L6 18')}</a></div><h2>${E(g.name)}</h2><p class="tag2">${E(g.tag)}</p>${off.has(g.id) ? '<p class="play soon">Coming soon</p>' : `<a class="play" href="${E(g.play)}" aria-label="Play ${E(g.name)}">Play</a>`}<p class="idea">${E(g.idea)}</p><p class="keys">${E(g.controls)}</p>`; };
+const card = g => { $('card').innerHTML = `<canvas id="big" width="${PW}" height="${PH}" aria-hidden="true"></canvas><a class="ib" href="#" aria-label="Close, back to all the games">${ico('M6 6l12 12M18 6L6 18')}</a><h2>${E(g.name)}</h2><p class="tag2">${E(g.tag)}</p>${off.has(g.id) ? '<p class="play soon">Coming soon</p>' : `<a class="play" href="${E(g.play)}" aria-label="Play ${E(g.name)}">Play</a>`}<p class="idea">${E(g.idea)}</p><p class="keys">${E(g.controls)}</p>`; };
 const ins = () => {
   if (!st) return; const c = $('card'), wide = innerWidth > 860;
   if (cur) wide ? st.inset(c.offsetLeft + c.offsetWidth, $('bar').offsetHeight * .6) : st.inset(0, c.offsetHeight); else st.inset(0, $('bar').offsetHeight * (wide ? .8 : 1));
@@ -21,7 +21,7 @@ const ins = () => {
 function route() {
   const g = G.find(g => g.id === location.hash.slice(1)), was = cur; cur = g ? g.id : null;
   document.title = g ? `${g.name} · ${NAME}` : NAME; document.body.classList.toggle('open', !!g); $('card').style.cssText = g ? sty(g.id) : ''; $('say').style.opacity = 0;
-  if (g) { card(g); if (was !== cur && st) $('card').focus({ preventScroll: true }); }
+  if (g) { card(g); paint(reduced ? 2.2 : performance.now() / 1000); if (was !== cur && st) $('card').focus({ preventScroll: true }); }
   document.querySelectorAll('#bar a').forEach(a => a.dataset.id === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   if (!g && was) document.querySelector(`#bar [data-id="${was}"]`).focus({ preventScroll: true });
   ins(); if (was !== cur) st?.go(cur);
@@ -37,7 +37,7 @@ $('lights').onclick = () => { night = !night; try { localStorage.setItem('studio
 route(); document.fonts?.ready.then(ins);
 
 // If a game's page is not switched on yet, say "Coming soon" rather than sending anyone to an error page.
-G.forEach(g => fetch(g.play, { method: 'HEAD' }).then(r => { if (r.status === 404) { off.add(g.id); if (cur === g.id) card(g); } }).catch(() => {}));
+G.forEach(g => fetch(g.play, { method: 'HEAD' }).then(r => { if (r.status === 404) { off.add(g.id); if (cur === g.id) { card(g); paint(2.2); } } }).catch(() => {}));
 
 let sayT = 0; const tg = {}, half = {};
 const tick = () => {

@@ -8,7 +8,6 @@ Site: https://tommmywheeler.github.io/MARLOWE/
 | --- | --- |
 | Paper Pilot | [PAPER](https://github.com/tommmywheeler/PAPER) |
 | Sunken Sands | [PIRATE](https://github.com/tommmywheeler/PIRATE) |
-| Deserted | [ALIEN](https://github.com/tommmywheeler/ALIEN) |
 | Mud and Glory | [FESTIVAL](https://github.com/tommmywheeler/FESTIVAL) |
 
 ## Add or change a game
@@ -18,7 +17,8 @@ Everything the site says about a game is in `js/games.js`. Copy a block, change 
 If a game's GitHub Pages site is not switched on, its button says "Coming soon" until it is.
 
 - `js/worlds.js`: the 3D world and neon sign for each game
-- `js/pics.js`: the moving pixel covers
+- `js/scenes.js`: the big moving pixel pictures
+- `js/pics.js`: shares the pictures out to the screens, the bar and the cards
 - `js/studio.js`: the room, the camera and the pixel look
 - `js/marlowe.js`: the character
 - `js/app.js`, `style.css`: the bar of games, the card and the Play button

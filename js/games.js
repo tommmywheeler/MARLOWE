@@ -1,5 +1,5 @@
 // Every game in the studio, in order. To add one, copy a block, change the words and point `play` at the live game.
-// `id` picks its little world (worlds.js) and its picture (pics.js). A new id gets a mystery box until it has its own.
+// `id` picks its little world (worlds.js) and its picture (scenes.js). A new id gets a mystery box until it has its own.
 export const GAMES = [
   {
     id: 'paper', name: 'Paper Pilot', kind: 'Racing',
@@ -14,13 +14,6 @@ export const GAMES = [
     idea: 'Fight with cannons, dig up treasure and grow a fleet. Something enormous is waiting at the edge of the world.',
     controls: 'Keyboard and mouse, touch or Xbox controller',
     play: 'https://tommmywheeler.github.io/PIRATE/',
-  },
-  {
-    id: 'deserted', name: 'Deserted', kind: 'Survival',
-    tag: 'Crash-land on a dune planet. Fix the ship. Get home.',
-    idea: 'Fix the buggy, build a base and tame the animals. A dead city has the parts you need, and somebody else wants them too.',
-    controls: 'Keyboard and mouse, or Xbox controller',
-    play: 'https://tommmywheeler.github.io/ALIEN/',
   },
   {
     id: 'festival', name: 'Mud and Glory', kind: 'Tycoon',
