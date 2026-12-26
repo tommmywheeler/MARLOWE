@@ -16,6 +16,8 @@ Everything the site says about a game is in `js/games.js`. Copy a block, change 
 
 If a game's GitHub Pages site is not switched on, its button says "Coming soon" until it is.
 
+`pirate/` is a copy of the PIRATE repo, so Sunken Sands can be played before that repo has GitHub Pages switched on. Once it does, the Play button uses that instead and this folder can go.
+
 - `js/worlds.js`: the 3D world and neon sign for each game
 - `js/scenes.js`: the big moving pixel pictures
 - `js/pics.js`: shares the pictures out to the screens, the bar and the cards

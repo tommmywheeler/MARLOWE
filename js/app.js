@@ -37,7 +37,8 @@ $('lights').onclick = () => { night = !night; try { localStorage.setItem('studio
 route(); document.fonts?.ready.then(ins);
 
 // If a game's page is not switched on yet, say "Coming soon" rather than sending anyone to an error page.
-G.forEach(g => fetch(g.play, { method: 'HEAD' }).then(r => { if (r.status === 404) { off.add(g.id); if (cur === g.id) { card(g); paint(2.2); } } }).catch(() => {}));
+// A game with a `live` address plays the copy in this repo until its own page is up, then moves over by itself.
+G.forEach(g => fetch(g.live || g.play, { method: 'HEAD' }).then(r => { if (g.live) { if (!r.ok) return; g.play = g.live; } else if (r.status === 404) off.add(g.id); else return; if (cur === g.id) { card(g); paint(2.2); } }).catch(() => {}));
 
 let sayT = 0; const tg = {}, half = {};
 const tick = () => {
