@@ -7,9 +7,9 @@ const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches, NAME = 'M
 const sty = id => { const w = world(id); return `--c:${w.color};--i:${w.ink}`; };
 let st = null, cur = null;
 
-/* the bar of games along the bottom, with a moving picture each */
-$('bar').innerHTML = G.map(g => `<a href="#${g.id}" data-id="${g.id}" style="${sty(g.id)}"><canvas width="${PW}" height="${PH}" aria-hidden="true"></canvas><span>${E(g.name)}<small>${E(g.kind)}</small></span></a>`).join('');
-const pics = [...document.querySelectorAll('#bar a')].map(a => [a.dataset.id, a.querySelector('canvas').getContext('2d')]), paint = t => { pics.forEach(([id, c]) => draw(id, c, t)); const b = $('big'); if (cur && b) draw(cur, b.getContext('2d'), t); };
+/* the bar of games along the bottom, with a real picture from each game. No picture yet? It gets the drawn one */
+$('bar').innerHTML = G.map(g => `<a href="#${g.id}" data-id="${g.id}" style="${sty(g.id)}">${g.thumb ? `<img src="${E(g.thumb)}" alt="" width="480" height="300">` : `<canvas width="${PW}" height="${PH}" aria-hidden="true"></canvas>`}<span>${E(g.name)}<small>${E(g.kind)}</small></span></a>`).join('');
+const pics = [...document.querySelectorAll('#bar canvas')].map(c => [c.closest('a').dataset.id, c.getContext('2d')]), paint = t => { pics.forEach(([id, c]) => draw(id, c, t)); const b = $('big'); if (cur && b) draw(cur, b.getContext('2d'), t); };
 paint(2.2); if (!reduced) setInterval(() => document.hidden || paint(performance.now() / 1000), 1000 / 14);
 
 /* the card with the big Play button */

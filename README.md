@@ -20,6 +20,7 @@ If a game's GitHub Pages site is not switched on, its button says "Coming soon" 
 
 - `js/worlds.js`: the 3D world and neon sign for each game
 - `js/scenes.js`: the big moving pixel pictures
+- `thumbs/`: real pictures from the games, for the bar along the bottom
 - `js/pics.js`: shares the pictures out to the screens, the bar and the cards
 - `js/studio.js`: the room, the camera and the pixel look
 - `js/marlowe.js`: the character
